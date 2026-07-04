@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spark-app-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spark-app
+  template:
+    metadata:
+      labels:
+        app: spark-app
+    spec:
+      containers:
+      - name: spark-container
+        image: spark-bigdata-project:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
